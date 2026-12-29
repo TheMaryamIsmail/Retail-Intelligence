@@ -102,6 +102,12 @@ docker build -t retail-ai-system .
 docker run -p 8000:8000 retail-ai-system
 ```
 
+## Vercel Deployment
+The repository includes `api/index.py` and `vercel.json` for serverless deployment.
+In the Vercel project settings, set the Framework Preset to **Other**, the Root Directory to
+the repository root, and use Python without overriding the build command. Vercel provides
+the `VERCEL` environment variable automatically.
+
 ## CI/CD Pipeline (GitHub Actions)
 `.github/workflows/ci.yml` automatically runs on pushes and pull requests to `main`/`master`:
 1. Installs dependencies from `requirements.txt`

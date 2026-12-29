@@ -55,7 +55,10 @@ def _load_json(path: str) -> Dict[str, Any]:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    manager, analytics, cleaning_report, rag, chart_paths = build_system()
+    write_artifacts = not bool(os.getenv("VERCEL"))
+    manager, analytics, cleaning_report, rag, chart_paths = build_system(
+        write_artifacts=write_artifacts
+    )
     seed_clf = ReviewClassifier(
         examples_csv_path=os.path.join(BASE_DIR, "data", "examples.csv")
         if os.path.exists(os.path.join(BASE_DIR, "data", "examples.csv"))

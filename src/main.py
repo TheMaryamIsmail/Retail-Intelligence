@@ -52,7 +52,7 @@ EXAMPLE_QUERIES = [
 INSUFFICIENT_INFO_QUERY = "What is the company's international customs and air-freight tariff policy for exports to Europe?"
 
 
-def build_system():
+def build_system(write_artifacts: bool = True):
     os.makedirs(OUT_DIR, exist_ok=True)
 
     # Task 1: Load & clean
@@ -71,11 +71,19 @@ def build_system():
     ).rename(columns={"category": "product_category"})
     classified_export["order_date"] = classified_export["order_date"].dt.strftime("%Y-%m-%d")
     classified_csv_path = os.path.join(OUT_DIR, "classified_reviews.csv")
-    classified_export.to_csv(classified_csv_path, index=False)
+    if write_artifacts:
+        classified_export.to_csv(classified_csv_path, index=False)
 
     # Task 1: Compute analytics & charts
     analytics = compute_analytics(orders_df, classified_df)
-    chart_paths = generate_visualizations(analytics, CHARTS_DIR)
+    if write_artifacts:
+        chart_paths = generate_visualizations(analytics, CHARTS_DIR)
+    else:
+        chart_paths = [
+            os.path.join(CHARTS_DIR, name)
+            for name in sorted(os.listdir(CHARTS_DIR))
+            if name.endswith(".png")
+        ] if os.path.exists(CHARTS_DIR) else []
 
     # Save structured analytics summary JSON
     summary_payload = {
@@ -90,25 +98,31 @@ def build_system():
         "city_delivery": analytics["city_delivery"].to_dict(orient="records"),
         "charts_generated": [os.path.relpath(p, BASE_DIR) for p in chart_paths],
     }
-    with open(os.path.join(OUT_DIR, "analytics_summary.json"), "w", encoding="utf-8") as f:
-        json.dump(summary_payload, f, indent=2)
+    if write_artifacts:
+        with open(os.path.join(OUT_DIR, "analytics_summary.json"), "w", encoding="utf-8") as f:
+            json.dump(summary_payload, f, indent=2)
 
     # Task 2: Build RAG & persistent Vector DB
-    rag = RAGPipeline(persist_dir=VECTOR_DB_DIR, kb_dir=KB_DIR)
+    rag = RAGPipeline(
+        persist_dir=VECTOR_DB_DIR,
+        kb_dir=KB_DIR if write_artifacts else None,
+    )
 
     # Task 1 (ML): Train & save Multinomial Logistic Regression classifier
     models_dir = os.path.join(OUT_DIR, "models")
-    train_and_save_classifier(
-        classified_csv=classified_csv_path,
-        model_dir=models_dir,
-        chart_path=os.path.join(CHARTS_DIR, "06_ml_confusion_matrix_and_loss.png"),
-    )
+    if write_artifacts:
+        train_and_save_classifier(
+            classified_csv=classified_csv_path,
+            model_dir=models_dir,
+            chart_path=os.path.join(CHARTS_DIR, "06_ml_confusion_matrix_and_loss.png"),
+        )
 
     # Task 3 (RL): Train & load Epsilon-Greedy Q-Learning Manager Agent Router
-    train_and_save_rl_router(
-        model_dir=models_dir,
-        chart_path=os.path.join(CHARTS_DIR, "07_rl_router_learning_curve.png"),
-    )
+    if write_artifacts:
+        train_and_save_rl_router(
+            model_dir=models_dir,
+            chart_path=os.path.join(CHARTS_DIR, "07_rl_router_learning_curve.png"),
+        )
     rl_router = RLAgentRouter.load(models_dir)
 
     # Task 3: Assemble Multi-Agent System (powered by RL Q-Table router)
