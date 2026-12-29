@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import pickle
 import re
 from collections import Counter
 from typing import Dict, List, Tuple
@@ -157,10 +158,38 @@ class TrainedSoftmaxClassifier:
         meta_path = os.path.join(model_dir, "review_classifier_meta.json")
         with open(meta_path, "w", encoding="utf-8") as f:
             json.dump({"categories": CATEGORIES, "vocab": self.vocab, "lr": self.lr, "reg": self.reg, "epochs": self.epochs}, f, indent=2)
-        return weights_path
+        pkl_path = os.path.join(model_dir, "model.pkl")
+        with open(pkl_path, "wb") as f:
+            pickle.dump({
+                "categories": CATEGORIES,
+                "vocab": self.vocab,
+                "lr": self.lr,
+                "reg": self.reg,
+                "epochs": self.epochs,
+                "W": self.W,
+                "b": self.b,
+                "idf": self.idf,
+            }, f, protocol=pickle.HIGHEST_PROTOCOL)
+        return pkl_path
 
     @classmethod
     def load(cls, model_dir: str) -> "TrainedSoftmaxClassifier":
+        pkl_path = os.path.join(model_dir, "model.pkl")
+        if os.path.exists(pkl_path):
+            with open(pkl_path, "rb") as f:
+                state = pickle.load(f)
+            if not isinstance(state, dict) or "W" not in state:
+                raise TypeError("model.pkl does not contain a valid classifier state")
+            obj = cls(
+                lr=state["lr"],
+                reg=state["reg"],
+                epochs=state["epochs"],
+            )
+            obj.vocab = state["vocab"]
+            obj.W = state["W"]
+            obj.b = state["b"]
+            obj.idf = state["idf"]
+            return obj
         with open(os.path.join(model_dir, "review_classifier_meta.json"), "r", encoding="utf-8") as f:
             meta = json.load(f)
         obj = cls(lr=meta["lr"], reg=meta["reg"], epochs=meta["epochs"])

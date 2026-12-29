@@ -69,7 +69,7 @@ python3 src/main.py --query "What is the company's refund policy?"
    - Pure NumPy **Multinomial Logistic Regression (Softmax)** with L2 regularization on TF-IDF (unigram + bigram) features.
    - Stratified **80/20 split** (`960 train / 240 test`): **100.0% held-out test accuracy** (Macro F1 = 1.00).
    - *Transparency note:* Initial labels come from weak supervision via the seed prototype classifier (since `reviews.csv` is unlabeled and `examples.csv` was not provided). On 10 unseen paraphrased stress-test reviews, accuracy is **60.0%** due to out-of-vocabulary terms and the majority-class prior (`Positive Feedback` = 53.2%).
-   - Saved artifacts: `outputs/models/review_classifier_logreg.npz`, `review_classifier_meta.json`, `ml_training_metrics.json`, and `outputs/charts/06_ml_confusion_matrix_and_loss.png`.
+   - Saved artifacts: `outputs/models/model.pkl`, `review_classifier_logreg.npz`, `review_classifier_meta.json`, `ml_training_metrics.json`, and `outputs/charts/06_ml_confusion_matrix_and_loss.png`.
 
 2. **Reinforcement Learning Agent Router (`src/rl_router.py`)**
    - **Epsilon-Greedy Tabular Q-Learning** (3,000 episodes, `alpha=0.25`) trains the **Manager Agent** to choose the optimal subset of specialist agents while balancing accuracy (+10 exact match) against latency cost (−2 per extra agent, −4 per missed agent).

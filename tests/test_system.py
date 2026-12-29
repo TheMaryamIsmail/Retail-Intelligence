@@ -70,6 +70,7 @@ class TestTask1DataAndML(unittest.TestCase):
         label, conf = ml_clf.predict_one("The power button is broken.")
         self.assertEqual(label, "Product Defect")
         self.assertGreater(conf, 0.5)
+        self.assertTrue(os.path.exists(os.path.join(MODELS_DIR, "model.pkl")))
 
 
 class TestTask2RAG(unittest.TestCase):
