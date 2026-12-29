@@ -1,0 +1,247 @@
+{
+  "algorithm": "Epsilon-Greedy Tabular Q-Learning (Contextual Bandit / Single-Step MDP)",
+  "episodes": 3000,
+  "alpha": 0.25,
+  "final_epsilon": 0.05,
+  "num_states_learned": 8,
+  "greedy_exact_match_rate": 0.9474,
+  "avg_reward_first_100": -0.73,
+  "avg_reward_last_100": 9.21,
+  "q_table_path": "C:\\Users\\CS\\Desktop\\retail_ai_system\\outputs\\models\\rl_router_qtable.json",
+  "evaluation_details": [
+    {
+      "query": "Which product generated the highest revenue?",
+      "state": "S=1|C=0|K=0|R=0",
+      "optimal": [
+        "data_analyst"
+      ],
+      "learned_route": [
+        "data_analyst"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Show monthly sales trends and total discounts in PKR.",
+      "state": "S=1|C=0|K=0|R=0",
+      "optimal": [
+        "data_analyst"
+      ],
+      "learned_route": [
+        "data_analyst"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Which city produced the most completed orders?",
+      "state": "S=1|C=0|K=0|R=0",
+      "optimal": [
+        "data_analyst"
+      ],
+      "learned_route": [
+        "data_analyst"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What is the top selling product by units?",
+      "state": "S=1|C=0|K=0|R=0",
+      "optimal": [
+        "data_analyst"
+      ],
+      "learned_route": [
+        "data_analyst"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Which product received the most defect complaints?",
+      "state": "S=0|C=1|K=0|R=0",
+      "optimal": [
+        "classification"
+      ],
+      "learned_route": [
+        "classification"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Classify customer reviews and count billing complaints.",
+      "state": "S=0|C=1|K=0|R=0",
+      "optimal": [
+        "classification"
+      ],
+      "learned_route": [
+        "classification"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What is the defect complaint rate across products?",
+      "state": "S=0|C=1|K=0|R=0",
+      "optimal": [
+        "classification"
+      ],
+      "learned_route": [
+        "classification"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What is the company's refund policy?",
+      "state": "S=0|C=0|K=1|R=0",
+      "optimal": [
+        "knowledge"
+      ],
+      "learned_route": [
+        "knowledge"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Can a customer replace defective earbuds after five days?",
+      "state": "S=0|C=0|K=1|R=0",
+      "optimal": [
+        "knowledge"
+      ],
+      "learned_route": [
+        "knowledge"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What are the delivery SLAs for Karachi and Peshawar?",
+      "state": "S=0|C=0|K=1|R=0",
+      "optimal": [
+        "knowledge"
+      ],
+      "learned_route": [
+        "knowledge"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What is the warranty period for audio products?",
+      "state": "S=0|C=0|K=1|R=0",
+      "optimal": [
+        "knowledge"
+      ],
+      "learned_route": [
+        "knowledge"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What is the policy for international exports to Europe?",
+      "state": "S=0|C=0|K=1|R=0",
+      "optimal": [
+        "knowledge"
+      ],
+      "learned_route": [
+        "knowledge"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Compare sales revenue and defect complaints for Headphones.",
+      "state": "S=1|C=1|K=0|R=0",
+      "optimal": [
+        "data_analyst",
+        "classification"
+      ],
+      "learned_route": [
+        "data_analyst",
+        "classification"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Which products have high sales and high complaint counts?",
+      "state": "S=1|C=1|K=0|R=0",
+      "optimal": [
+        "data_analyst",
+        "classification"
+      ],
+      "learned_route": [
+        "data_analyst",
+        "classification"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Which products should management investigate first?",
+      "state": "S=1|C=1|K=0|R=1",
+      "optimal": [
+        "data_analyst",
+        "classification",
+        "recommendation"
+      ],
+      "learned_route": [
+        "data_analyst",
+        "classification",
+        "recommendation"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "What products should we audit first based on revenue and defects?",
+      "state": "S=1|C=1|K=0|R=1",
+      "optimal": [
+        "data_analyst",
+        "classification",
+        "recommendation"
+      ],
+      "learned_route": [
+        "data_analyst",
+        "classification",
+        "recommendation"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Analyze customer complaints and recommend improvements based on company policies.",
+      "state": "S=0|C=1|K=1|R=1",
+      "optimal": [
+        "classification",
+        "knowledge",
+        "recommendation"
+      ],
+      "learned_route": [
+        "classification",
+        "knowledge",
+        "recommendation"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Review customer complaints and suggest policy-backed fixes.",
+      "state": "S=0|C=1|K=1|R=0",
+      "optimal": [
+        "classification",
+        "knowledge",
+        "recommendation"
+      ],
+      "learned_route": [
+        "classification",
+        "knowledge",
+        "recommendation"
+      ],
+      "exact_match": true
+    },
+    {
+      "query": "Combine sales, complaints, and policies for an executive action plan.",
+      "state": "S=1|C=1|K=1|R=1",
+      "optimal": [
+        "data_analyst",
+        "classification",
+        "knowledge",
+        "recommendation"
+      ],
+      "learned_route": [
+        "data_analyst",
+        "classification",
+        "recommendation"
+      ],
+      "exact_match": false
+    }
+  ]
+}

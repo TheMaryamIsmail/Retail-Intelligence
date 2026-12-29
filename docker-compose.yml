@@ -1,0 +1,9 @@
+services:
+  retail-ai-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: retail_ai_system
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

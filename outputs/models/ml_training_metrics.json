@@ -1,0 +1,119 @@
+{
+  "model": "Multinomial Logistic Regression (Softmax, L2-regularized, pure NumPy)",
+  "labeling_note": "Weak supervision from hybrid seed classifier (reviews.csv is unlabeled; examples.csv not provided).",
+  "train_samples": 960,
+  "test_samples": 240,
+  "final_train_loss": 0.2216,
+  "weights_path": "C:\\Users\\CS\\Desktop\\retail_ai_system\\outputs\\models\\review_classifier_logreg.npz",
+  "test_metrics": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "Billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 20
+      },
+      "Delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 38
+      },
+      "Order Fulfillment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 17
+      },
+      "Positive Feedback": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 128
+      },
+      "Product Defect": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 37
+      }
+    }
+  },
+  "unseen_stress_test_accuracy": 0.6,
+  "unseen_stress_test_details": [
+    {
+      "text": "Money got deducted twice from my card for one order.",
+      "true": "Billing",
+      "pred": "Delivery",
+      "confidence": 0.3342,
+      "correct": false
+    },
+    {
+      "text": "Still waiting for my cashback refund after a week.",
+      "true": "Billing",
+      "pred": "Billing",
+      "confidence": 0.5062,
+      "correct": true
+    },
+    {
+      "text": "The delivery rider arrived four days behind schedule.",
+      "true": "Delivery",
+      "pred": "Delivery",
+      "confidence": 0.7032,
+      "correct": true
+    },
+    {
+      "text": "Package tracking link is frozen and courier never called.",
+      "true": "Delivery",
+      "pred": "Delivery",
+      "confidence": 0.8062,
+      "correct": true
+    },
+    {
+      "text": "Half of the items were missing inside the sealed parcel.",
+      "true": "Order Fulfillment",
+      "pred": "Order Fulfillment",
+      "confidence": 0.3727,
+      "correct": true
+    },
+    {
+      "text": "I ordered black headphones but got a blue speaker instead.",
+      "true": "Order Fulfillment",
+      "pred": "Positive Feedback",
+      "confidence": 0.2835,
+      "correct": false
+    },
+    {
+      "text": "The device won't turn on and heats up dangerously.",
+      "true": "Product Defect",
+      "pred": "Positive Feedback",
+      "confidence": 0.2835,
+      "correct": false
+    },
+    {
+      "text": "Plastic body broke apart on the first day of usage.",
+      "true": "Product Defect",
+      "pred": "Positive Feedback",
+      "confidence": 0.2835,
+      "correct": false
+    },
+    {
+      "text": "Really happy with the build quality and performance.",
+      "true": "Positive Feedback",
+      "pred": "Positive Feedback",
+      "confidence": 0.7229,
+      "correct": true
+    },
+    {
+      "text": "Worth every rupee, works smoothly and will buy again.",
+      "true": "Positive Feedback",
+      "pred": "Positive Feedback",
+      "confidence": 0.8177,
+      "correct": true
+    }
+  ]
+}

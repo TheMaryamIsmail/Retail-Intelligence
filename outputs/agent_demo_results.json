@@ -1,0 +1,147 @@
+{
+  "example_queries": [
+    {
+      "query": "Which product generated the highest revenue?",
+      "delegated_agents": [
+        "Data Analyst Agent"
+      ],
+      "final_answer": "The product with the highest net revenue (after discounts, Completed orders) is **Cooler** (Cooling) generating **PKR 24,508,150** across 1,163 units (374 completed orders; gross PKR 27,330,500, discounts PKR 2,822,350).\nTop 3 products by net revenue: Cooler (PKR 24,508,150), Air Fryer (PKR 16,989,300), Headphones (PKR 8,948,950).",
+      "citations": [],
+      "agent_trace": [
+        {
+          "agent": "Data Analyst Agent",
+          "summary": "The product with the highest net revenue (after discounts, Completed orders) is **Cooler** (Cooling) generating **PKR 24,508,150** across 1,163 units (374 completed orders; gross PKR 27,330,500, discounts PKR 2,822,350).\nTop 3 products by net revenue: Cooler (PKR 24,508,150), Air Fryer (PKR 16,989,300), Headphones (PKR 8,948,950).",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "query": "Which product received the most defect complaints?",
+      "delegated_agents": [
+        "Classification Agent"
+      ],
+      "final_answer": "Most defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+      "citations": [],
+      "agent_trace": [
+        {
+          "agent": "Classification Agent",
+          "summary": "Most defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "query": "What is the company's refund policy?",
+      "delegated_agents": [
+        "Knowledge Agent"
+      ],
+      "final_answer": "- Approved refunds take 5-7 business days. [Billing_Policy.txt | Billing_Policy.txt#chunk_1]\n- Refunds are issued through the original payment method. [Billing_Policy.txt | Billing_Policy.txt#chunk_3]",
+      "citations": [
+        "Billing_Policy.txt (Billing_Policy.txt#chunk_1, score=0.56)",
+        "Billing_Policy.txt (Billing_Policy.txt#chunk_3, score=0.55)"
+      ],
+      "agent_trace": [
+        {
+          "agent": "Knowledge Agent",
+          "summary": "- Approved refunds take 5-7 business days. [Billing_Policy.txt | Billing_Policy.txt#chunk_1]\n- Refunds are issued through the original payment method. [Billing_Policy.txt | Billing_Policy.txt#chunk_3]",
+          "citations": [
+            "Billing_Policy.txt (Billing_Policy.txt#chunk_1, score=0.56)",
+            "Billing_Policy.txt (Billing_Policy.txt#chunk_3, score=0.55)"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Which products should management investigate first?",
+      "delegated_agents": [
+        "Data Analyst Agent",
+        "Classification Agent",
+        "Recommendation Agent"
+      ],
+      "final_answer": "Management should investigate these products first (ranked by combined defect rate, defect count, and revenue at risk):\n1. **Earbuds** (Audio) \u2014 priority score 0.789 | 37 defect complaints (33.0% of reviews), return rate 6.2%, net revenue PKR 3,864,095.\n2. **Cooler** (Cooling) \u2014 priority score 0.554 | 14 defect complaints (14.1% of reviews), return rate 8.0%, net revenue PKR 24,508,150.\n3. **Headphones** (Audio) \u2014 priority score 0.525 | 22 defect complaints (18.6% of reviews), return rate 5.1%, net revenue PKR 8,948,950.\n\nRecommended action: Run QA batch audits on these SKUs first, because manufacturing defects reported within 7 days qualify for free replacement under Warranty_Policy.txt.\n\n\n**Supporting Sales Context:**\nCompleted net revenue: **PKR 96,508,360** (4,505 orders, return rate 5.7%, cancel rate 4.2%). Highest-revenue product: **Cooler** (PKR 24,508,150, 1,163 units).\n\n\n**Supporting Complaint Data:**\nMost defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+      "citations": [],
+      "agent_trace": [
+        {
+          "agent": "Data Analyst Agent",
+          "summary": "Completed net revenue: **PKR 96,508,360** (4,505 orders, return rate 5.7%, cancel rate 4.2%). Highest-revenue product: **Cooler** (PKR 24,508,150, 1,163 units).",
+          "citations": []
+        },
+        {
+          "agent": "Classification Agent",
+          "summary": "Most defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+          "citations": []
+        },
+        {
+          "agent": "Recommendation Agent",
+          "summary": "Management should investigate these products first (ranked by combined defect rate, defect count, and revenue at risk):\n1. **Earbuds** (Audio) \u2014 priority score 0.789 | 37 defect complaints (33.0% of reviews), return rate 6.2%, net revenue PKR 3,864,095.\n2. **Cooler** (Cooling) \u2014 priority score 0.554 | 14 defect complaints (14.1% of reviews), return rate 8.0%, net revenue PKR 24,508,150.\n3. **Headphones** (Audio) \u2014 priority score 0.525 | 22 defect complaints (18.6% of reviews), return rate 5.1%, net revenue PKR 8,948,950.\n\nRecommended action: Run QA batch audits on these SKUs first, because manufacturing defects reported within 7 days qualify for free replacement under Warranty_Policy.txt.",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "query": "Can a customer replace defective earbuds after five days?",
+      "delegated_agents": [
+        "Knowledge Agent"
+      ],
+      "final_answer": "Yes \u2014 a customer can **replace defective earbuds reported within 5 days** of delivery, provided it is a confirmed manufacturing defect (not accidental damage). While opened earbuds cannot be returned for a change of mind, defective items are covered under the warranty policy, which grants replacement for defects reported within 7 days of delivery. Note that Audio products (including Earbuds) carry a 6-month warranty overall.",
+      "citations": [
+        "Warranty_Policy.txt (Warranty_Policy.txt#chunk_1, score=0.48)",
+        "Warranty_Policy.txt (Warranty_Policy.txt#chunk_2, score=0.39)",
+        "Return_Policy.txt (Return_Policy.txt#chunk_2, score=0.33)"
+      ],
+      "agent_trace": [
+        {
+          "agent": "Knowledge Agent",
+          "summary": "Yes \u2014 a customer can **replace defective earbuds reported within 5 days** of delivery, provided it is a confirmed manufacturing defect (not accidental damage). While opened earbuds cannot be returned for a change of mind, defective items are covered under the warranty policy, which grants replacement for defects reported within 7 days of delivery. Note that Audio products (including Earbuds) carry a 6-month warranty overall.",
+          "citations": [
+            "Warranty_Policy.txt (Warranty_Policy.txt#chunk_1, score=0.48)",
+            "Warranty_Policy.txt (Warranty_Policy.txt#chunk_2, score=0.39)",
+            "Return_Policy.txt (Return_Policy.txt#chunk_2, score=0.33)"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Analyze customer complaints and recommend improvements based on company policies.",
+      "delegated_agents": [
+        "Classification Agent",
+        "Knowledge Agent",
+        "Recommendation Agent"
+      ],
+      "final_answer": "1. **Quality Assurance & Warranty Triage (184 defect complaints):** Prioritize batch inspection for **Earbuds, Cooler, Headphones**. Under `Warranty_Policy.txt`, confirmed manufacturing defects reported within 7 days require free replacement (repair thereafter within the 6-month Audio / 12-month standard warranty per `Product_Catalog.txt`), directly driving replacement cost and return risk.\n2. **Courier & Delivery SLA Enforcement (190 delivery complaints):** Escalate delayed shipments and tracking gaps to courier partners immediately per `Delivery_Policy.txt` (SLAs: 2\u20134 business days for Karachi/Lahore; 3\u20136 business days for Islamabad/Multan/Peshawar).\n3. **Billing Reconciliation & Refund Speed (102 billing complaints):** Automate duplicate-charge detection using dual transaction references and track refund turnaround against the 5\u20137 business day commitment in `Billing_Policy.txt` (refunds via original payment method).\n4. **Warehouse Packing Verification (85 fulfillment complaints):** Add barcode/photo verification before dispatch to prevent wrong items, missing accessories, or empty boxes; standardize the 48-hour reporting intake (order ID + photos) per `Order_Fulfillment.txt`.\n\n\n**Supporting Complaint Data:**\nMost defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+      "citations": [],
+      "agent_trace": [
+        {
+          "agent": "Classification Agent",
+          "summary": "Most defect complaints (by count): **Earbuds** (37 complaints, 33.0% of its reviews, return rate 6.2%). Highest defect complaint rate (% of reviews): **Earbuds** (33.0%, 37/112 reviews).\n- Top 3 by defect count: Earbuds (37 defects, 33.0% of reviews), Headphones (22 defects, 18.6% of reviews), Mouse (20 defects, 20.6% of reviews)\n- Top 3 by defect rate: Earbuds (33.0%, 37/112 reviews), Mouse (20.6%, 20/97 reviews), Headphones (18.6%, 22/118 reviews)\n- Overall review breakdown (n=1,200): Positive Feedback: 639 (53.2%), Delivery: 190 (15.8%), Product Defect: 184 (15.3%), Billing: 102 (8.5%), Order Fulfillment: 85 (7.1%)",
+          "citations": []
+        },
+        {
+          "agent": "Knowledge Agent",
+          "summary": "Insufficient supporting information in the provided company knowledge base to answer this question reliably. Please consult management or expand the policy documents.",
+          "citations": []
+        },
+        {
+          "agent": "Recommendation Agent",
+          "summary": "1. **Quality Assurance & Warranty Triage (184 defect complaints):** Prioritize batch inspection for **Earbuds, Cooler, Headphones**. Under `Warranty_Policy.txt`, confirmed manufacturing defects reported within 7 days require free replacement (repair thereafter within the 6-month Audio / 12-month standard warranty per `Product_Catalog.txt`), directly driving replacement cost and return risk.\n2. **Courier & Delivery SLA Enforcement (190 delivery complaints):** Escalate delayed shipments and tracking gaps to courier partners immediately per `Delivery_Policy.txt` (SLAs: 2\u20134 business days for Karachi/Lahore; 3\u20136 business days for Islamabad/Multan/Peshawar).\n3. **Billing Reconciliation & Refund Speed (102 billing complaints):** Automate duplicate-charge detection using dual transaction references and track refund turnaround against the 5\u20137 business day commitment in `Billing_Policy.txt` (refunds via original payment method).\n4. **Warehouse Packing Verification (85 fulfillment complaints):** Add barcode/photo verification before dispatch to prevent wrong items, missing accessories, or empty boxes; standardize the 48-hour reporting intake (order ID + photos) per `Order_Fulfillment.txt`.",
+          "citations": []
+        }
+      ]
+    }
+  ],
+  "insufficient_info_test": {
+    "query": "What is the company's international customs and air-freight tariff policy for exports to Europe?",
+    "delegated_agents": [
+      "Knowledge Agent"
+    ],
+    "final_answer": "Insufficient supporting information in the provided company knowledge base to answer this question reliably. Please consult management or expand the policy documents.",
+    "citations": [],
+    "agent_trace": [
+      {
+        "agent": "Knowledge Agent",
+        "summary": "Insufficient supporting information in the provided company knowledge base to answer this question reliably. Please consult management or expand the policy documents.",
+        "citations": []
+      }
+    ]
+  }
+}
