@@ -4,7 +4,7 @@
   "train_samples": 960,
   "test_samples": 240,
   "final_train_loss": 0.2216,
-  "weights_path": "C:\\Users\\CS\\Desktop\\retail_ai_system\\outputs\\models\\review_classifier_logreg.npz",
+  "weights_path": "C:\\Users\\CS\\Desktop\\retail_ai_system\\outputs\\models\\model.pkl",
   "test_metrics": {
     "accuracy": 1.0,
     "macro_precision": 1.0,
